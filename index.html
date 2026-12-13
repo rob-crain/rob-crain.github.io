@@ -105,9 +105,9 @@
         <dt>ORCID</dt><dd><a href="https://orcid.org/0000-0001-6258-0344" target="_blank" rel="noopener">0000-0001-6258-0344</a></dd>
       </dl>
     </div>
-    <figure class="fig" aria-hidden="true" style="margin:0">
-      <svg id="web"></svg>
-      <figcaption>Illustration of the cosmic web</figcaption>
+    <figure class="fig">
+      <a href="https://science.nasa.gov/asset/roman/abell-3128/" target="_blank" rel="noopener"><img src="./roman-abell3128.jpg" width="2000" height="928" alt="Thousands of galaxies around the galaxy cluster Abell 3128, imaged by NASA's Nancy Grace Roman Space Telescope"></a>
+      <figcaption>Galaxy cluster Abell 3128, Nancy Grace Roman Space Telescope. Credit: NASA, STScI, Caltech/IPAC</figcaption>
     </figure>
   </div>
 </header>
@@ -400,64 +400,6 @@
   /* E-mail address, written as escaped characters so simple spam harvesters cannot read it. */
   const addr = 'r.a.crain@ljmu.ac.uk';
   document.querySelectorAll('.js-email').forEach(a => { a.href = 'mailto:' + addr; a.textContent = addr; });
-
-  /* Header picture: a procedurally drawn cosmic web (decoration only). */
-  const s = document.getElementById('web');
-  const draw = () => {
-    const W = s.clientWidth, H = s.clientHeight;
-    if (!W || !H) return;
-    let seed = 20231;
-    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const n = Math.max(40, Math.min(140, Math.round(W * H / 4200)));
-    const pts = [];
-    // clustered nodes: a few large haloes with satellites, plus field haloes
-    const centres = Array.from({length: 7}, () => [rnd() * W, rnd() * H]);
-    for (let i = 0; i < n; i++) {
-      const c = centres[i % centres.length];
-      const spread = rnd() < 0.55 ? 0.18 : 0.6;
-      const x = c[0] + (rnd() - 0.5) * W * spread, y = c[1] + (rnd() - 0.5) * H * spread;
-      const m = Math.pow(rnd(), 4);
-      pts.push([Math.max(0, Math.min(W, x)), Math.max(0, Math.min(H, y)), m]);
-    }
-    centres.forEach(c => pts.push([c[0], c[1], 1]));
-    const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
-    let fil = '';
-    const seen = new Set();
-    pts.forEach((p, i) => {
-      pts.map((q, j) => [d2(p, q), j]).sort((a, b) => a[0] - b[0]).slice(1, 4).forEach(([dd, j]) => {
-        const key = i < j ? i + '-' + j : j + '-' + i;
-        if (seen.has(key) || dd > (W * 0.28) ** 2) return;
-        seen.add(key);
-        const q = pts[j];
-        const mx = (p[0] + q[0]) / 2 + (rnd() - 0.5) * 30, my = (p[1] + q[1]) / 2 + (rnd() - 0.5) * 30;
-        const w = 0.5 + 2.2 * (p[2] + q[2]);
-        fil += `<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke-width="${w.toFixed(2)}"/>`;
-      });
-    });
-    let glow = '', core = '', big = '', stars = '';
-    pts.forEach(p => {
-      const r = 1.2 + 5 * p[2];
-      glow += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(r * 5).toFixed(1)}"/>`;
-      // the most massive haloes are marked in red, the rest in ink
-      const dot = `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}"/>`;
-      if (p[2] > 0.6) big += dot; else core += dot;
-    });
-    for (let i = 0; i < 160; i++) stars += `<circle cx="${(rnd() * W).toFixed(1)}" cy="${(rnd() * H).toFixed(1)}" r="${(0.3 + rnd() * 0.7).toFixed(2)}"/>`;
-    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    s.innerHTML = `<defs>
-      <radialGradient id="g"><stop offset="0" stop-color="#2e3192" stop-opacity=".22"/><stop offset="1" stop-color="#2e3192" stop-opacity="0"/></radialGradient>
-      <linearGradient id="f" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7d5cff"/><stop offset="1" stop-color="#ff5c9a"/></linearGradient>
-      <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/></linearGradient>
-      <mask id="m"><rect width="${W}" height="${H}" fill="url(#fade)"/></mask></defs>
-      <g mask="url(#m)">
-      <g fill="#1c1b19" opacity=".18">${stars}</g>
-      <g fill="none" stroke="#2b2a4a" stroke-linecap="round" opacity=".5">${fil}</g>
-      <g fill="url(#g)">${glow}</g>
-      <g fill="#1c1b19">${core}</g>
-      <g fill="#b3261e">${big}</g></g>`;
-  };
-  const ro = new ResizeObserver(draw);
-  ro.observe(s);
 }
 </script>
 </body>
