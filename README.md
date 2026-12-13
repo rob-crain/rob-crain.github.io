@@ -18,7 +18,6 @@ Plain HTML and CSS with no build step. Edit `index.html` or `style.css`, commit 
 These files live in the old site (`~astrcrai/` on hpc.ljmu.ac.uk) and the page links to them by relative path. Copy them into this folder, keeping the same names:
 
 - `favicon.ico`
-- `ASTRCRAI_300_300.png` (header portrait)
 - `ASTRCRAI_LEC.png` (inaugural lecture image)
 - `inaugural_lecture.html` (and any images or files it uses)
 - `group_photos/group_May2024.jpg`
