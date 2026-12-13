@@ -65,7 +65,7 @@ li{margin:3px 0}
 .fig a{flex:1;display:block;min-height:0;position:relative;background:#05060a;overflow:hidden;
   /* horizontal fade: the picture's left edge dissolves into the white page beside the text */
   -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 22%,#000 45%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 22%,#000 45%)}
-.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
 .fig figcaption{margin-top:8px;font-size:13px;line-height:1.4;color:var(--muted);font-style:italic;text-align:right}
 
 /* Audience routes */
