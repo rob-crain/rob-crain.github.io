@@ -7,16 +7,18 @@
 
 :root{
   color-scheme:light;
-  --bg:#ffffff;
-  --surface:#f6f5f2;
-  --line:#e3e0d9;
-  --ink:#1c1b19;
-  --muted:#5f5b54;
+  --bg:#fcfbf7;
+  --surface:#f3efe6;
+  --line:#e3dccd;
+  --ink:#24211c;
+  --muted:#625c52;
   --link:#2e3192;
   --accent:#b3261e;
-  --space:#ffffff;
-  --space-ink:#1c1b19;
-  --space-muted:#5f5b54;
+  --space:#fcfbf7;
+  --space-ink:#24211c;
+  --space-muted:#625c52;
+  --navbar:#23286e;
+  --navbar-ink:#e6e7f5;
   --serif:Palatino,"Palatino Linotype","Book Antiqua","URW Palladio L",P052,"TeX Gyre Pagella",Georgia,serif;
 }
 *{box-sizing:border-box;min-width:0}
@@ -39,12 +41,12 @@ li{margin:3px 0}
 .tint{background:var(--surface)}
 
 /* Navigation */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,#fff 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--navbar);border-bottom:1px solid var(--navbar);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:52px}
 .nav li{flex:none}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
-.nav a{display:block;padding:8px 10px;border-radius:6px;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:16px}
-.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface)}
+.nav a{display:block;padding:8px 10px;border-radius:6px;color:var(--navbar-ink);text-decoration:none;white-space:nowrap;font-size:16px}
+.nav a:hover,.nav a:focus-visible{color:#ffffff;background:rgba(255,255,255,.12)}
 
 /* Header */
 .hero{background:var(--bg);color:var(--ink);padding-block:0}
@@ -137,7 +139,7 @@ footer address{font-style:normal}
 }
 
 /* Lecture page */
-.nav-home{color:var(--ink);text-decoration:none;font-weight:700}
+.nav-home{color:var(--navbar-ink);text-decoration:none;font-weight:700}
 .lecture{max-width:900px}
 .kicker{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .lecture h1{font-size:clamp(34px,4.6vw,50px)}
