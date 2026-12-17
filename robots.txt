@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rob-crain.github.io/sitemap.xml
