@@ -149,3 +149,10 @@ footer address{font-style:normal}
 .clip{margin:22px 0 8px;max-width:720px}
 .clip figcaption{font-size:14.5px;color:var(--muted);line-height:1.45}
 .lecture h2{margin-top:36px}
+
+/* Cited by table */
+.cites{border-collapse:collapse;width:100%;max-width:340px;font-size:16px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.cites th,.cites td{padding:6px 0;border-bottom:1px solid var(--line);text-align:right}
+.cites th[scope=row],.cites thead th:first-child{text-align:left;font-weight:400}
+.cites thead th{color:var(--muted);font-weight:400;font-size:14.5px}
+.cites td{padding-left:16px}
